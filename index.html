@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dokumen PAJSK 2026 · Sekolah Tinta</title>
+<meta name="description" content="Semak dan muat turun dokumen PAJSK 2026 murid Sekolah Tinta.">
+<meta name="theme-color" content="#071a5c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Tema Sekolah Tinta ===== */
+:root{
+  --navy:#071a5c; --blue:#0a3fd0; --cyan:#39d0ff; --green:#8bea3c;
+  --ground:#f3f6fc; --ink:#0d1640; --muted:#4a5578; --line:#d6ddef;
+  --red:#c0262d; --red-bg:#fdecec; --red-ink:#8f1a22;
+  --amber-bg:#fff7d6; --amber-ink:#4d3a00;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground)}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.app{max-width:440px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--ground)}
+@media (min-width:600px){.app{box-shadow:0 0 0 1px var(--line);}}
+
+.hero{background-color:var(--navy);
+  background-image:linear-gradient(rgba(57,208,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(57,208,255,.10) 1px,transparent 1px);
+  background-size:28px 28px;color:#fff;padding:26px 24px 72px;display:flex;flex-direction:column;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;overflow:hidden;flex-shrink:0}
+.logo img{width:100%;height:100%;object-fit:contain}
+.brand b{display:block;font-size:12px;letter-spacing:2.5px;color:var(--cyan)}
+.brand span{display:block;font-size:11px;color:#c9d4f5;margin-top:2px}
+.hero h1{margin:8px 0 0;font-size:28px;line-height:1.2;font-weight:800}
+.hero p{margin:0;font-size:14px;line-height:1.5;color:#d8e0fa}
+
+.card{margin:-50px 16px 0;background:#fff;border-radius:20px;padding:22px 20px;box-shadow:0 10px 30px rgba(7,26,92,.12);display:flex;flex-direction:column;gap:16px;position:relative}
+.field{display:flex;flex-direction:column;gap:6px}
+label{font-size:14px;font-weight:700}
+input{height:52px;border:1.5px solid #c9d2ea;border-radius:12px;padding:0 14px;font-size:17px;font-family:inherit;color:var(--ink);background:#fafbff;width:100%}
+input::placeholder{color:#6b7594}
+input:focus{outline:3px solid var(--cyan);outline-offset:1px}
+input.err{border:2px solid var(--red);background:#fffafa}
+.hint{font-size:12px;color:var(--muted)}
+.hint.err{color:var(--red);font-weight:600}
+
+.btn{height:52px;border:none;border-radius:12px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;font-family:inherit;text-decoration:none;cursor:pointer;width:100%}
+.btn:hover{background:#0835b0}
+.btn:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue);height:48px;font-size:15px}
+.btn.ghost:hover{background:#f0f4ff}
+.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.alert{padding:14px;border-radius:14px;display:flex;gap:12px;align-items:flex-start;font-size:12.5px;line-height:1.55}
+.alert svg{flex-shrink:0}
+.alert.red{background:var(--red-bg);color:#5c1a1f}
+.alert.red strong{display:block;font-size:15px;color:var(--red-ink);margin-bottom:4px}
+.alert.red ul{margin:0;padding-left:16px}
+.alert.amber{background:var(--amber-bg);color:var(--amber-ink)}
+
+.tries{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.bars{display:flex;gap:5px;align-items:center}
+.bars i{width:22px;height:6px;border-radius:3px;background:var(--line)}
+.bars i.on{background:var(--blue)}
+.bars strong{margin-left:6px;color:var(--ink)}
+
+.found-head{display:flex;align-items:center;gap:12px}
+.tick{width:44px;height:44px;border-radius:50%;background:var(--green);color:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.k{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--muted)}
+.v{font-size:15px;font-weight:700;margin-top:3px;word-break:break-word}
+.sep{height:1px;background:#e3e8f5}
+.file{display:flex;gap:14px;align-items:center}
+.pdf{width:52px;height:64px;border-radius:8px;background:var(--red-bg);border:1.5px solid #f2b8b8;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;flex-shrink:0;font-size:11px;font-weight:800;color:#b3202a}
+.file b{display:block;font-size:15px}
+.file span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+
+.lock{width:64px;height:64px;border-radius:50%;background:#fff3cc;color:#8a6200;display:flex;align-items:center;justify-content:center;align-self:center}
+.center{text-align:center}
+.center h2{margin:0;font-size:20px;font-weight:800}
+.center p{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.timer{align-self:center;padding:16px 28px;border-radius:16px;background:var(--navy);display:flex;flex-direction:column;gap:4px;text-align:center}
+.timer small{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--cyan)}
+.timer b{font-size:40px;color:#fff;font-variant-numeric:tabular-nums}
+
+.link{background:none;border:none;font:inherit;font-size:14px;font-weight:700;color:var(--blue);cursor:pointer;padding:0;min-height:44px;display:flex;align-items:center;gap:6px}
+
+.help{margin:16px 16px 0;padding:16px;border-radius:16px;background:#fff;border:1.5px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.help .tag{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--blue)}
+.person{display:flex;align-items:center;gap:12px}
+.photo{width:58px;height:58px;border-radius:50%;background:#e7eefc;border:2px dashed #9fb0dc;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--muted);overflow:hidden;flex-shrink:0}
+.photo.has{border:2px solid var(--blue)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.person strong{display:block;font-size:16px}
+.person span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.help p{margin:0;font-size:12.5px;line-height:1.5;color:#24305a}
+.slot{padding:12px 14px;border-radius:12px;background:var(--navy);color:#fff;display:flex;flex-direction:column;gap:10px}
+.slot .d{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills span{padding:6px 12px;border-radius:999px;border:1px solid var(--cyan);color:var(--cyan);font-size:12.5px;font-weight:700}
+
+footer{margin-top:auto;padding:18px 16px 22px;text-align:center;font-size:12px;color:var(--muted)}
+footer b{color:var(--navy)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="brand">
+      <div class="logo" id="logo">ST</div>
+      <div><b>SEKOLAH TINTA</b><span>Eksplorasi Idea, Realisasi Idea</span></div>
+    </div>
+    <h1>Dokumen PAJSK 2026</h1>
+    <p id="heroText">Masukkan No. IC anak untuk semak dan muat turun dokumen PAJSK.</p>
+  </header>
+
+  <!-- ===== SKRIN 1: SEMAK / TIDAK DIJUMPAI ===== -->
+  <main class="card" id="vForm">
+    <div class="alert red" id="notFound" role="alert" hidden>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b3202a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
+      <div>
+        <strong id="nfTitle">Rekod tidak dijumpai</strong>
+        <ul id="nfList">
+          <li>Semak semula No. IC (12 digit)</li>
+          <li>Pastikan ini No. IC murid, bukan ibu bapa</li>
+          <li>Dokumen mungkin belum dimuat naik oleh sekolah</li>
+        </ul>
+      </div>
+    </div>
+
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="ic">No. Kad Pengenalan Murid</label>
+        <input id="ic" name="ic" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="Contoh: 150312-10-1234" aria-describedby="icHint">
+        <span class="hint" id="icHint">Boleh taip dengan atau tanpa sengkang (-)</span>
+      </div>
+      <div style="height:16px"></div>
+      <button class="btn" id="btnCheck" type="submit">
+        <span id="btnText">Semak Dokumen</span>
+        <svg id="btnIcon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="spin" id="btnSpin" hidden></span>
+      </button>
+    </form>
+
+    <div class="tries" id="tries" hidden>
+      <span>Baki cubaan</span>
+      <span class="bars" id="bars"></span>
+    </div>
+  </main>
+
+  <!-- ===== SKRIN 2: DOKUMEN DIJUMPAI ===== -->
+  <main class="card" id="vFound" hidden>
+    <div class="found-head">
+      <span class="tick"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
+      <div><div style="font-size:20px;font-weight:800">Dokumen dijumpai</div><div class="hint">Sedia untuk dimuat turun</div></div>
+    </div>
+    <div class="sep"></div>
+    <div class="grid2">
+      <div><div class="k">NO. IC</div><div class="v" id="fIc"></div></div>
+      <div><div class="k">KELAS</div><div class="v" id="fKelas"></div></div>
+    </div>
+    <div class="sep"></div>
+    <div class="file">
+      <div class="pdf" aria-hidden="true">PDF</div>
+      <div><b>Dokumen PAJSK 2026</b><span id="fMeta"></span></div>
+    </div>
+    <a class="btn" id="btnDownload" href="#" download>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+      Muat Turun PDF
+    </a>
+    <a class="btn ghost" id="btnView" href="#" target="_blank" rel="noopener">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      Lihat Dahulu
+    </a>
+    <div class="alert amber">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a6200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
+      <span>Simpan salinan dokumen ini untuk rekod anda. Jika ada kesilapan maklumat, sila bersemuka dengan <strong>Sir Akmal</strong> pada <strong>Isnin, 30/11/2026</strong> (10 pagi – 1 tgh, 2 – 3 petang).</span>
+    </div>
+    <button class="link" id="btnAgain" type="button">
+      Semak murid lain
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </main>
+
+  <!-- ===== SKRIN 3: DISEKAT ===== -->
+  <main class="card center" id="vBlocked" hidden>
+    <span class="lock"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+    <h2>Terlalu banyak cubaan</h2>
+    <p>Untuk melindungi dokumen murid, semakan disekat sementara selepas 5 No. IC yang salah.</p>
+    <div class="timer"><small>CUBA SEMULA DALAM</small><b id="timer" aria-live="polite">10:00</b></div>
+  </main>
+
+  <!-- ===== KAD BANTUAN ===== -->
+  <section class="help" id="help" aria-label="Bantuan">
+    <span class="tag" id="helpTag">ADA MASALAH? JUMPA TERUS</span>
+    <div class="person">
+      <div class="photo" id="photo">FOTO</div>
+      <div><strong>Sir Akmal</strong><span>Interim Coordinator Kokurikulum</span></div>
+    </div>
+    <p>Sebarang masalah boleh terus bersemuka dengan Sir Akmal pada:</p>
+    <div class="slot">
+      <div class="d">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#39d0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
+        Isnin, 30 November 2026
+      </div>
+      <div class="pills"><span>10:00 pagi – 1:00 tgh</span><span>2:00 – 3:00 petang</span></div>
+    </div>
+  </section>
+
+  <footer><b>© Sekolah Tinta 2026</b></footer>
+</div>
+
+<script>
+/* =========================================================
+   TETAPAN — tampal link Web App Apps Script di bawah
+   (berakhir dengan /exec)
+   ========================================================= */
+const API_URL = "TAMPAL_LINK_APPS_SCRIPT_DI_SINI";
+
+const MAX_TRIES = 5;          // cubaan salah sebelum disekat
+const BLOCK_MINUTES = 10;     // tempoh disekat
+
+/* ---------- gambar (pilihan) ---------- */
+// Muat naik "foto-sir-akmal.jpg" dan "logo.png" ke repo, ia akan muncul automatik.
+loadImg("foto-sir-akmal.jpg", document.getElementById("photo"), "Foto Sir Akmal", true);
+loadImg("logo.png", document.getElementById("logo"), "Logo Sekolah Tinta", false);
+function loadImg(src, box, alt, isPhoto){
+  const im = new Image();
+  im.onload = () => { box.textContent = ""; im.alt = alt; box.appendChild(im); if (isPhoto) box.classList.add("has"); };
+  im.src = src;
+}
+
+/* ---------- storan selamat ---------- */
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+let mem = store.get("pajsk_guard") || { fails: 0, until: 0 };
+function save(){ store.set("pajsk_guard", mem); }
+
+/* ---------- elemen ---------- */
+const $ = id => document.getElementById(id);
+const vForm = $("vForm"), vFound = $("vFound"), vBlocked = $("vBlocked");
+const input = $("ic"), hint = $("icHint");
+let objectUrl = null, timerId = null;
+
+function show(view){
+  [vForm, vFound, vBlocked].forEach(v => v.hidden = v !== view);
+  $("help").hidden = view === vFound;
+  $("helpTag").textContent = view === vBlocked ? "PERLUKAN BANTUAN? JUMPA TERUS"
+                          : (!$("notFound").hidden ? "MASIH TIDAK BERJAYA? JUMPA TERUS" : "ADA MASALAH? JUMPA TERUS");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ---------- format IC ---------- */
+input.addEventListener("input", () => {
+  const d = input.value.replace(/\D/g, "").slice(0, 12);
+  let out = d;
+  if (d.length > 6) out = d.slice(0,6) + "-" + d.slice(6);
+  if (d.length > 8) out = d.slice(0,6) + "-" + d.slice(6,8) + "-" + d.slice(8);
+  input.value = out;
+  input.classList.remove("err"); hint.classList.remove("err");
+  hint.textContent = "Boleh taip dengan atau tanpa sengkang (-)";
+});
+const mask = ic => ic.slice(0,4) + "••-••-•" + ic.slice(9);
+
+/* ---------- cubaan ---------- */
+function renderTries(){
+  const left = Math.max(0, MAX_TRIES - mem.fails);
+  $("tries").hidden = mem.fails === 0;
+  let h = "";
+  for (let i = 0; i < MAX_TRIES; i++) h += `<i class="${i < left ? "on" : ""}"></i>`;
+  $("bars").innerHTML = h + `<strong>${left} / ${MAX_TRIES}</strong>`;
+  $("bars").setAttribute("aria-label", `${left} daripada ${MAX_TRIES} cubaan berbaki`);
+}
+function checkBlocked(){
+  if (mem.until > Date.now()){ startTimer(); return true; }
+  if (mem.until && mem.until <= Date.now()){ mem = { fails: 0, until: 0 }; save(); }
+  return false;
+}
+function startTimer(){
+  show(vBlocked);
+  clearInterval(timerId);
+  const tick = () => {
+    const s = Math.max(0, Math.round((mem.until - Date.now()) / 1000));
+    $("timer").textContent = String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+    if (s <= 0){ clearInterval(timerId); mem = { fails: 0, until: 0 }; save(); resetForm(); }
+  };
+  tick(); timerId = setInterval(tick, 1000);
+}
+
+/* ---------- butang loading ---------- */
+function loading(on){
+  $("btnCheck").disabled = on;
+  $("btnText").textContent = on ? "Sedang menyemak…" : "Semak Dokumen";
+  $("btnIcon").hidden = on; $("btnSpin").hidden = !on;
+}
+
+/* ---------- hantar ---------- */
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (checkBlocked()) return;
+  const ic = input.value.replace(/\D/g, "");
+  if (ic.length !== 12){
+    input.classList.add("err"); hint.classList.add("err");
+    hint.textContent = "No. IC mesti 12 digit."; input.focus(); return;
+  }
+  if (API_URL.indexOf("http") !== 0){
+    showError("Portal belum disambung", ["Pautan Apps Script (API_URL) belum diisi dalam index.html."]); return;
+  }
+  loading(true);
+  try {
+    const res = await fetch(API_URL + "?ic=" + encodeURIComponent(ic));
+    const data = await res.json();
+    if (data.ok){
+      mem = { fails: 0, until: 0 }; save();
+      showFound(ic, data);
+    } else if (data.error === "busy"){
+      showError("Sistem sibuk", ["Terlalu ramai cubaan sekarang. Sila cuba semula dalam beberapa minit."]);
+    } else {
+      mem.fails++;
+      if (mem.fails >= MAX_TRIES){ mem.until = Date.now() + BLOCK_MINUTES * 60000; save(); startTimer(); }
+      else { save(); showError(); }
+    }
+  } catch (err){
+    showError("Tidak dapat disambung", ["Semak sambungan internet anda dan cuba lagi."]);
+  } finally { loading(false); }
+});
+
+function showError(title, items){
+  $("nfTitle").textContent = title || "Rekod tidak dijumpai";
+  if (items) $("nfList").innerHTML = items.map(t => `<li>${t}</li>`).join("");
+  else $("nfList").innerHTML = "<li>Semak semula No. IC (12 digit)</li><li>Pastikan ini No. IC murid, bukan ibu bapa</li><li>Dokumen mungkin belum dimuat naik oleh sekolah</li>";
+  $("notFound").hidden = false;
+  input.classList.add("err");
+  renderTries(); show(vForm);
+}
+
+function showFound(ic, d){
+  const bytes = Uint8Array.from(atob(d.data), c => c.charCodeAt(0));
+  if (objectUrl) URL.revokeObjectURL(objectUrl);
+  objectUrl = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+  $("fIc").textContent = mask(ic);
+  $("fKelas").textContent = d.kelas || "-";
+  const kb = d.saiz / 1024;
+  $("fMeta").textContent = "PDF · " + (kb > 1024 ? (kb/1024).toFixed(1) + " MB" : Math.round(kb) + " KB") + (d.kemaskini ? " · dikemas kini " + d.kemaskini : "");
+  const dl = $("btnDownload"); dl.href = objectUrl; dl.download = "PAJSK-2026-" + ic + ".pdf";
+  $("btnView").href = objectUrl;
+  $("heroText").textContent = "Dokumen PAJSK anak anda sedia untuk dimuat turun.";
+  show(vFound);
+}
+
+function resetForm(){
+  input.value = ""; input.classList.remove("err");
+  $("notFound").hidden = true;
+  $("heroText").textContent = "Masukkan No. IC anak untuk semak dan muat turun dokumen PAJSK.";
+  renderTries(); show(vForm); input.focus();
+}
+$("btnAgain").addEventListener("click", resetForm);
+
+/* ---------- mula ---------- */
+renderTries();
+checkBlocked();
+</script>
+</body>
+</html>
