@@ -11,7 +11,8 @@
  *     └── ...
  */
 
-// 1) Tampal Folder ID folder induk PAJSK (bahagian selepas /folders/ dalam link)
+// 1) Tampal Folder ID folder induk PAJSK (bahagian selepas /folders/ dalam link).
+//    Link penuh folder Drive juga diterima.
 const ROOT_FOLDER_ID = 'TAMPAL_FOLDER_ID_DI_SINI';
 
 // Had keselamatan: jika terlalu banyak IC salah dari semua pengguna dalam 10 minit,
@@ -48,7 +49,7 @@ function doGet(e) {
 function findFile(ic) {
   const dashed = ic.slice(0, 6) + '-' + ic.slice(6, 8) + '-' + ic.slice(8);
   const names = [ic + '.pdf', dashed + '.pdf', ic, dashed, ic + '.PDF', dashed + '.PDF'];
-  const root = DriveApp.getFolderById(ROOT_FOLDER_ID);
+  const root = DriveApp.getFolderById(folderId());
   let best = null;
 
   const scan = (folder, kelas) => {
@@ -69,6 +70,13 @@ function findFile(ic) {
     scan(k, k.getName());
   }
   return best;
+}
+
+/** Terima ID sahaja atau link penuh Drive (…/folders/<ID>?usp=sharing). */
+function folderId() {
+  const s = String(ROOT_FOLDER_ID).trim();
+  const m = s.match(/\/folders\/([A-Za-z0-9_-]+)/) || s.match(/[?&]id=([A-Za-z0-9_-]+)/);
+  return m ? m[1] : s;
 }
 
 function json(obj) {
