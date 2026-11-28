@@ -431,8 +431,9 @@ input.addEventListener("input", () => {
   input.classList.remove("err"); hint.classList.remove("err");
   hint.textContent = MODES[mode].hint;
 });
-const mask = id => /^\d{12}$/.test(id) ? id.slice(0,4) + "••-••-•" + id.slice(9)
-                                       : id.slice(0,2) + "•".repeat(Math.max(1, id.length - 5)) + id.slice(-3);
+// Tunjuk 4 aksara terakhir sahaja
+const mask = id => /^\d{12}$/.test(id) ? "••••••-••-" + id.slice(8)
+                                       : "•".repeat(Math.max(1, id.length - 4)) + id.slice(-4);
 
 /* ---------- cubaan ---------- */
 function renderTries(){
