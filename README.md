@@ -22,7 +22,8 @@ Parent isi No. IC anak, kemudian semak dan muat turun dokumen PAJSK (PDF).
 ### B. GitHub
 1. Dalam `index.html`, tukar `TAMPAL_LINK_APPS_SCRIPT_DI_SINI` kepada URL `/exec` tadi.
 2. Pergi ke **Settings → Pages → Branch: main / root → Save**.
-3. Link portal: `https://akmalhakim-96.github.io/PORTAL-PAJSK-2026/`
+3. Link portal: `https://pajsk2026.kokurikulumsekolahtinta.com/`
+   (DNS Hostinger: rekod CNAME `pajsk2026` → `akmalhakim-96.github.io`)
 
 ### Gambar
 - `foto-sir-akmal.jpg`: foto dalam kad bantuan
