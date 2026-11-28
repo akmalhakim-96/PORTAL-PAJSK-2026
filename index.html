@@ -107,6 +107,17 @@ input.err{border:2px solid var(--red);background:#fffafa}
 .slot .d{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
 .pills{display:flex;gap:8px;flex-wrap:wrap}
 .pills span{padding:6px 12px;border-radius:999px;border:1px solid var(--cyan);color:var(--cyan);font-size:12.5px;font-weight:700}
+.alert.blue{background:#eaf1ff;color:#1b2d6b}
+.alert.blue svg{color:var(--blue)}
+.help .alert{font-size:12.5px}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tl li{display:flex;gap:12px;position:relative;padding-bottom:16px}
+.tl li.end{padding-bottom:0}
+.tl li:not(.end)::before{content:"";position:absolute;left:6px;top:16px;bottom:0;width:2px;background:#cfd9f2}
+.tl .dot{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--blue);flex-shrink:0;margin-top:2px}
+.tl li.end .dot{border-color:var(--red)}
+.tl b{display:block;font-size:14px;color:var(--ink)}
+.tl span:not(.dot){display:block;font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:2px}
 
 footer{margin-top:auto;padding:18px 16px 22px;text-align:center;font-size:12px;color:var(--muted)}
 footer b{color:var(--navy)}
@@ -220,6 +231,11 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
       <span>Baki cubaan</span>
       <span class="bars" id="bars"></span>
     </div>
+
+    <div class="alert blue">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span><strong>Portal sementara.</strong> Portal ini akan ditutup pada <strong>10/12/2026</strong>. Sila muat turun dan simpan fail PAJSK sebelum tarikh tersebut.</span>
+    </div>
   </main>
 
   <!-- ===== SKRIN 2: DOKUMEN DIJUMPAI ===== -->
@@ -248,7 +264,7 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
     </a>
     <div class="alert amber">
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a6200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
-      <span>Simpan salinan dokumen ini untuk rekod anda. Jika ada kesilapan maklumat, sila bersemuka dengan <strong>Sir Akmal</strong> pada <strong>Isnin, 30/11/2026</strong> (10 pagi – 1 tgh, 2 – 3 petang).</span>
+      <span>Simpan salinan dokumen ini <strong>sebelum portal ditutup pada 10/12/2026</strong>. Jika ada kesilapan maklumat, sila ke Kaunter PAJSK bersama <strong>Sir Akmal</strong> pada <strong>Isnin, 30/11/2026</strong> (11 pagi – 1 tgh, 2 – 4 petang) dan bawa sijil serta surat BSKK. Kemas kini tidak boleh dibuat selepas tarikh itu.</span>
     </div>
     <button class="link" id="btnAgain" type="button">
       Semak murid lain
@@ -265,20 +281,43 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
   </main>
 
   <!-- ===== KAD BANTUAN ===== -->
-  <section class="help" id="help" aria-label="Bantuan">
-    <span class="tag" id="helpTag">ADA MASALAH? JUMPA TERUS</span>
+  <section class="help" id="help" aria-label="Kaunter semakan akhir">
+    <span class="tag">SEMAKAN AKHIR AKAN DIBUKA</span>
     <div class="person">
       <div class="photo" id="photo">FOTO</div>
       <div><strong>Sir Akmal</strong><span>Interim Coordinator Kokurikulum</span></div>
     </div>
-    <p>Sebarang masalah boleh terus bersemuka dengan Sir Akmal pada:</p>
+    <p>Kaunter PAJSK akan dibuka seperti berikut bagi memudahkan ibu bapa menyemak bersama.</p>
     <div class="slot">
       <div class="d">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#39d0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
         Isnin, 30 November 2026
       </div>
-      <div class="pills"><span>10:00 pagi – 1:00 tgh</span><span>2:00 – 3:00 petang</span></div>
+      <div class="pills"><span>11:00 pagi – 1:00 tgh</span><span>2:00 – 4:00 petang</span></div>
     </div>
+    <div class="alert amber">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a6200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+      <span><strong>Sila bawa sijil dan surat BSKK</strong> yang ingin dikemas kini. Kemas kini <strong>tidak boleh dibuat selepas 30/11/2026</strong>.</span>
+    </div>
+  </section>
+
+  <!-- ===== TARIKH PENTING ===== -->
+  <section class="help timeline" aria-label="Tarikh penting">
+    <span class="tag">TARIKH PENTING</span>
+    <ol class="tl">
+      <li>
+        <span class="dot"></span>
+        <div><b>30/11/2026 · Isnin</b><span>Semakan PAJSK bersama Sir Akmal. Tarikh akhir kemas kini.</span></div>
+      </li>
+      <li>
+        <span class="dot"></span>
+        <div><b>3/12/2026</b><span>Dokumen rasmi PAJSK dikeluarkan.</span></div>
+      </li>
+      <li class="end">
+        <span class="dot"></span>
+        <div><b>10/12/2026</b><span>Portal ini ditutup.</span></div>
+      </li>
+    </ol>
   </section>
 
   <footer><b>© Sekolah Tinta 2026</b></footer>
@@ -322,8 +361,6 @@ let objectUrl = null, timerId = null;
 function show(view){
   [vForm, vFound, vBlocked].forEach(v => v.hidden = v !== view);
   $("help").hidden = view === vFound;
-  $("helpTag").textContent = view === vBlocked ? "PERLUKAN BANTUAN? JUMPA TERUS"
-                          : (!$("notFound").hidden ? "MASIH TIDAK BERJAYA? JUMPA TERUS" : "ADA MASALAH? JUMPA TERUS");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
