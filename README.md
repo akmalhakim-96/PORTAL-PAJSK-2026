@@ -24,8 +24,12 @@ Parent isi No. IC anak, kemudian semak dan muat turun dokumen PAJSK (PDF).
 2. Pergi ke **Settings → Pages → Branch: main / root → Save**.
 3. Link portal: `https://akmalhakim-96.github.io/PORTAL-PAJSK-2026/`
 
-### Pilihan
-- Muat naik `foto-sir-akmal.jpg` dan `logo.png` ke repo. Kedua-duanya akan muncul secara automatik.
+### Gambar
+- `foto-sir-akmal.jpg`: foto dalam kad bantuan
+- `logo.png`: logo di bahagian atas
+- `hero-bg.webp`: gambar bangunan sekolah sebagai latar bahagian atas
+
+Untuk menukar gambar, ganti fail dengan nama yang sama.
 
 ## Nama fail PDF
 `150312101234.pdf` atau `150312-10-1234.pdf`. Letak dalam folder kelas, dan nama folder akan dipaparkan sebagai "Kelas".

@@ -25,11 +25,14 @@ a{color:var(--blue)}
 @media (min-width:600px){.app{box-shadow:0 0 0 1px var(--line);}}
 
 .hero{background-color:var(--navy);
-  background-image:linear-gradient(rgba(57,208,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(57,208,255,.10) 1px,transparent 1px);
-  background-size:28px 28px;color:#fff;padding:26px 24px 72px;display:flex;flex-direction:column;gap:12px}
+  background-image:linear-gradient(160deg,rgba(7,26,92,.80) 0%,rgba(7,26,92,.90) 55%,rgba(7,26,92,.97) 100%),url("hero-bg.webp");
+  background-size:cover;background-position:center 35%;color:#fff;padding:26px 24px 72px;display:flex;flex-direction:column;gap:12px}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;overflow:hidden;flex-shrink:0}
 .logo img{width:100%;height:100%;object-fit:contain}
+.logo.has{width:auto;height:56px;border-radius:12px;padding:5px 9px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.logo.has img{width:auto}
+.logo.has + div{display:none}
 .brand b{display:block;font-size:12px;letter-spacing:2.5px;color:var(--cyan)}
 .brand span{display:block;font-size:11px;color:#c9d4f5;margin-top:2px}
 .hero h1{margin:8px 0 0;font-size:28px;line-height:1.2;font-weight:800}
@@ -90,7 +93,7 @@ input.err{border:2px solid var(--red);background:#fffafa}
 .help{margin:16px 16px 0;padding:16px;border-radius:16px;background:#fff;border:1.5px solid var(--line);display:flex;flex-direction:column;gap:12px}
 .help .tag{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--blue)}
 .person{display:flex;align-items:center;gap:12px}
-.photo{width:58px;height:58px;border-radius:50%;background:#e7eefc;border:2px dashed #9fb0dc;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--muted);overflow:hidden;flex-shrink:0}
+.photo{width:64px;height:64px;border-radius:50%;background:#e7eefc;border:2px dashed #9fb0dc;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--muted);overflow:hidden;flex-shrink:0}
 .photo.has{border:2px solid var(--blue)}
 .photo img{width:100%;height:100%;object-fit:cover}
 .person strong{display:block;font-size:16px}
@@ -139,7 +142,7 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
   .app{max-width:none;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);box-shadow:none}
   .hero{position:sticky;top:0;height:100vh;height:100dvh;padding:56px clamp(48px,6vw,96px);justify-content:center;align-items:flex-start;text-align:left;gap:20px}
   .brand{position:absolute;top:48px;left:clamp(48px,6vw,96px)}
-  .logo{width:52px;height:52px}
+  .logo.has{height:68px}
   .hero h1{font-size:clamp(40px,4.2vw,60px);line-height:1.1}
   .hero p{font-size:18px;max-width:460px}
   .steps{display:flex;flex-direction:column;gap:14px;margin:18px 0 0;padding:0;list-style:none}
@@ -290,7 +293,7 @@ loadImg("foto-sir-akmal.jpg", document.getElementById("photo"), "Foto Sir Akmal"
 loadImg("logo.png", document.getElementById("logo"), "Logo Sekolah Tinta", false);
 function loadImg(src, box, alt, isPhoto){
   const im = new Image();
-  im.onload = () => { box.textContent = ""; im.alt = alt; box.appendChild(im); if (isPhoto) box.classList.add("has"); };
+  im.onload = () => { box.textContent = ""; im.alt = alt; box.appendChild(im); box.classList.add("has"); };
   im.src = src;
 }
 
