@@ -32,5 +32,8 @@ Parent isi No. IC anak, kemudian semak dan muat turun dokumen PAJSK (PDF).
 Untuk menukar gambar, ganti fail dengan nama yang sama.
 
 ## Nama fail PDF
-`150312101234.pdf` atau `150312-10-1234.pdf`. Letak dalam folder kelas, dan nama folder akan dipaparkan sebagai "Kelas".
-Fail baru terus boleh disemak tanpa perlu deploy semula.
+Nama fail mesti mengandungi No. IC murid (12 digit), dengan atau tanpa sengkang, contohnya `150312101234.pdf`, `150312-10-1234.pdf` atau `150312101234 AHMAD ALI.pdf`. Letak dalam folder kelas, dan nama folder akan dipaparkan sebagai "Kelas".
+
+Enjin menyenaraikan semua PDF sekali dan menyimpan senarai itu dalam cache selama 10 minit, supaya carian pantas. Fail baharu dikesan sendiri dalam masa lebih kurang 1 minit, tanpa perlu deploy semula.
+
+Jalankan `ujiCarian` dari editor Apps Script untuk melihat bilangan PDF bagi setiap kelas, dan senarai PDF yang tiada No. IC pada nama fail.
