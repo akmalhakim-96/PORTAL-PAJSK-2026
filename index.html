@@ -107,6 +107,21 @@ input.err{border:2px solid var(--red);background:#fffafa}
 .slot .d{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
 .pills{display:flex;gap:8px;flex-wrap:wrap}
 .pills span{padding:6px 12px;border-radius:999px;border:1px solid var(--cyan);color:var(--cyan);font-size:12.5px;font-weight:700}
+.fname{font-size:19px;font-weight:800;line-height:1.3;word-break:break-word}
+.fname.wait{color:var(--muted);font-size:16px;font-weight:700}
+.fkelas{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;background:#eaf1ff;color:var(--blue);font-size:12.5px;font-weight:700}
+.fkelas:empty{display:none}
+.viewer{position:fixed;inset:0;z-index:50;background:#2b3252;display:flex;flex-direction:column}
+.vbar{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--navy);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.vtitle{flex:1;min-width:0;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbtn{height:40px;min-width:40px;border:none;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;flex-shrink:0;touch-action:manipulation}
+.vbtn.dl{background:var(--blue)}
+.vbtn:focus-visible{outline:3px solid var(--cyan);outline-offset:1px}
+.vpages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 12px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px}
+.vpages canvas{display:block;width:100%;max-width:900px;height:auto;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.35);border-radius:4px}
+.vmsg{margin:auto;color:#fff;font-size:14px;text-align:center;line-height:1.6;display:flex;flex-direction:column;align-items:center;gap:12px}
+.vmsg a{color:var(--cyan);font-weight:700}
+body.noscroll{overflow:hidden}
 .alert.blue{background:#eaf1ff;color:#1b2d6b}
 .alert.blue svg{color:var(--blue)}
 .help .alert{font-size:12.5px}
@@ -242,12 +257,15 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
   <main class="card" id="vFound" hidden>
     <div class="found-head">
       <span class="tick"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
-      <div><div style="font-size:20px;font-weight:800">Dokumen dijumpai</div><div class="hint">Sedia untuk dimuat turun</div></div>
+      <div style="min-width:0">
+        <div class="fname" id="fName">Dokumen dijumpai</div>
+        <div class="fkelas" id="fKelas"></div>
+      </div>
     </div>
     <div class="sep"></div>
     <div class="grid2">
       <div><div class="k" id="fIcK">NO. IC</div><div class="v" id="fIc"></div></div>
-      <div><div class="k">KELAS</div><div class="v" id="fKelas"></div></div>
+      <div><div class="k">DIKEMAS KINI</div><div class="v" id="fDate">-</div></div>
     </div>
     <div class="sep"></div>
     <div class="file">
@@ -258,10 +276,10 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
       Muat Turun PDF
     </a>
-    <a class="btn ghost" id="btnView" href="#" target="_blank" rel="noopener">
+    <button class="btn ghost" id="btnView" type="button">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
       Lihat Dahulu
-    </a>
+    </button>
     <div class="alert amber">
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a6200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
       <span>Simpan salinan dokumen ini <strong>sebelum portal ditutup pada 10/12/2026</strong>. Jika ada kesilapan maklumat, sila ke Kaunter PAJSK bersama <strong>Sir Akmal</strong> pada <strong>Isnin, 30/11/2026</strong> (11 pagi – 1 tgh, 2 – 4 petang) dan bawa sijil serta surat BSKK. Kemas kini tidak boleh dibuat selepas tarikh itu.</span>
@@ -322,6 +340,21 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 
   <footer><b>© Sekolah Tinta 2026</b></footer>
   </div>
+</div>
+
+<!-- ===== PAPARAN PDF (Lihat Dahulu) ===== -->
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="vbar">
+    <button class="vbtn" id="vClose" type="button" aria-label="Tutup paparan">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <div class="vtitle" id="vTitle">Dokumen PAJSK 2026</div>
+    <a class="vbtn dl" id="vDownload" href="#" download>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+      Muat Turun
+    </a>
+  </div>
+  <div class="vpages" id="vPages"></div>
 </div>
 
 <script>
@@ -480,17 +513,120 @@ function showError(title, items){
   renderTries(); show(vForm);
 }
 
+/* ---------- PDF.js (pembaca PDF dalam portal) ---------- */
+let pdfjsP = null, pdfBytes = null, pdfDocP = null, foundSeq = 0;
+function loadPdfJs(){
+  if (pdfjsP) return pdfjsP;
+  pdfjsP = new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "pdfjs/pdf.min.js";
+    s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "pdfjs/pdf.worker.min.js"; res(window.pdfjsLib); };
+    s.onerror = () => { pdfjsP = null; rej(new Error("pdfjs")); };
+    document.head.appendChild(s);
+  });
+  return pdfjsP;
+}
+function getDoc(){
+  if (!pdfDocP) pdfDocP = loadPdfJs().then(lib => lib.getDocument({ data: pdfBytes.slice() }).promise);
+  pdfDocP.catch(() => { pdfDocP = null; });
+  return pdfDocP;
+}
+
+/* Cari nama murid dalam teks halaman 1, contoh "NAMA : AHMAD BIN ALI" / "Nama Murid: …" */
+function findName(items){
+  const rows = [];
+  items.forEach(it => {
+    const s = (it.str || "").trim(); if (!s) return;
+    const x = it.transform[4], y = it.transform[5];
+    let r = rows.find(r => Math.abs(r.y - y) < 3);
+    if (!r){ r = { y, parts: [] }; rows.push(r); }
+    r.parts.push({ x, s });
+  });
+  rows.sort((a, b) => b.y - a.y);
+  const lines = rows.map(r => r.parts.sort((a, b) => a.x - b.x).map(p => p.s).join(" ").replace(/\s+/g, " ").trim());
+  const STOP = /\s+(?:NO\.?\s*(?:K\/?P|KAD|IC|MYKID|SIJIL|PASPORT|PASSPORT)|KELAS|TINGKATAN|TAHUN|JANTINA|ID\b|TARIKH)\b.*$/i;
+  for (let i = 0; i < lines.length; i++){
+    const m = lines[i].match(/(?:^|\s)NAMA(?:\s+(?:PENUH|MURID|PELAJAR))?\s*[:：]\s*(.*)$/i)
+           || lines[i].match(/^NAMA(?:\s+(?:PENUH|MURID|PELAJAR))?\s+(.+)$/i);
+    if (!m) continue;
+    let v = (m[1] || "").replace(STOP, "").replace(/^[:：\s]+/, "").trim();
+    if (!v && lines[i + 1]) v = lines[i + 1].replace(STOP, "").trim();
+    if (/[A-Za-z]{2}/.test(v) && v.length >= 3 && v.length <= 80 && !/^(SEKOLAH|GURU|IBU|BAPA|PENJAGA)\b/i.test(v)) return v;
+  }
+  return null;
+}
+function loadStudentName(seq){
+  getDoc().then(doc => doc.getPage(1)).then(p => p.getTextContent()).then(tc => {
+    if (seq !== foundSeq) return;
+    const name = findName(tc.items);
+    setName(name);
+  }).catch(() => { if (seq === foundSeq) setName(null); });
+}
+function setName(name){
+  const el = $("fName"); el.classList.remove("wait");
+  el.textContent = name || "Dokumen dijumpai";
+  $("vTitle").textContent = name || "Dokumen PAJSK 2026";
+}
+
+/* ---------- Paparan PDF ---------- */
+const viewer = $("viewer"), vPages = $("vPages");
+let viewSeq = 0;
+function openViewer(){
+  viewer.hidden = false; document.body.classList.add("noscroll");
+  history.pushState({ viewer: 1 }, "");
+  $("vClose").focus();
+  const seq = ++viewSeq;
+  vPages.innerHTML = '<div class="vmsg"><span class="spin"></span>Memuatkan dokumen…</div>';
+  getDoc().then(async doc => {
+    if (seq !== viewSeq || viewer.hidden) return;
+    vPages.innerHTML = "";
+    const w = Math.min(vPages.clientWidth - 24, 900);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    for (let n = 1; n <= doc.numPages; n++){
+      if (seq !== viewSeq || viewer.hidden) return;
+      const page = await doc.getPage(n);
+      const vp = page.getViewport({ scale: (w / page.getViewport({ scale: 1 }).width) * dpr });
+      const c = document.createElement("canvas");
+      c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+      c.setAttribute("aria-label", "Halaman " + n + " daripada " + doc.numPages);
+      vPages.appendChild(c);
+      await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+    }
+  }).catch(() => {
+    if (seq !== viewSeq) return;
+    vPages.innerHTML = '<div class="vmsg">Dokumen tidak dapat dipaparkan di sini.<br>Sila tekan <b>Muat Turun</b> di atas untuk membuka fail.</div>';
+  });
+}
+function closeViewer(fromHistory){
+  if (viewer.hidden) return;
+  viewer.hidden = true; document.body.classList.remove("noscroll");
+  viewSeq++; vPages.innerHTML = "";
+  if (!fromHistory && history.state && history.state.viewer) history.back();
+  $("btnView").focus();
+}
+$("btnView").addEventListener("click", openViewer);
+$("vClose").addEventListener("click", () => closeViewer(false));
+window.addEventListener("popstate", () => closeViewer(true));
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeViewer(false); });
+
 function showFound(ic, d){
   const bytes = Uint8Array.from(atob(d.data), c => c.charCodeAt(0));
   if (objectUrl) URL.revokeObjectURL(objectUrl);
   objectUrl = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+  pdfBytes = bytes; pdfDocP = null;
+  const seq = ++foundSeq;
+  const nm = $("fName"); nm.textContent = "Memuatkan nama murid…"; nm.classList.add("wait");
+  $("vTitle").textContent = "Dokumen PAJSK 2026";
+  $("fKelas").textContent = d.kelas && d.kelas !== "-" ? "Kelas " + d.kelas : "";
   $("fIcK").textContent = /^\d{12}$/.test(ic) ? "NO. IC" : "NO. PASPORT";
   $("fIc").textContent = mask(ic);
-  $("fKelas").textContent = d.kelas || "-";
+  $("fDate").textContent = d.kemaskini || "-";
   const kb = d.saiz / 1024;
-  $("fMeta").textContent = "PDF · " + (kb > 1024 ? (kb/1024).toFixed(1) + " MB" : Math.round(kb) + " KB") + (d.kemaskini ? " · dikemas kini " + d.kemaskini : "");
-  const dl = $("btnDownload"); dl.href = objectUrl; dl.download = "PAJSK-2026-" + ic + ".pdf";
-  $("btnView").href = objectUrl;
+  $("fMeta").textContent = "PDF · " + (kb > 1024 ? (kb/1024).toFixed(1) + " MB" : Math.round(kb) + " KB");
+  const fname = "PAJSK-2026-" + ic + ".pdf";
+  const dl = $("btnDownload"); dl.href = objectUrl; dl.download = fname;
+  const vd = $("vDownload"); vd.href = objectUrl; vd.download = fname;
+  loadStudentName(seq);
   $("heroText").textContent = "Dokumen PAJSK anak anda sedia untuk dimuat turun.";
   show(vFound);
 }
