@@ -46,6 +46,10 @@ input::placeholder{color:#6b7594}
 input:focus{outline:3px solid var(--cyan);outline-offset:1px}
 input.err{border:2px solid var(--red);background:#fffafa}
 .hint{font-size:12px;color:var(--muted)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:#eef2fb;margin-bottom:16px}
+.seg button{height:42px;border:none;border-radius:9px;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;touch-action:manipulation}
+.seg button.on{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(7,26,92,.15)}
+.seg button:focus-visible{outline:3px solid var(--cyan);outline-offset:1px}
 .hint.err{color:var(--red);font-weight:600}
 
 .btn{height:52px;border:none;border-radius:12px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;font-family:inherit;text-decoration:none;cursor:pointer;width:100%}
@@ -170,9 +174,9 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
       <div><b>SEKOLAH TINTA</b><span>Eksplorasi Idea, Realisasi Idea</span></div>
     </div>
     <h1>Dokumen PAJSK 2026</h1>
-    <p id="heroText">Masukkan No. IC anak untuk semak dan muat turun dokumen PAJSK.</p>
+    <p id="heroText">Masukkan No. IC atau No. Pasport anak untuk semak dan muat turun dokumen PAJSK.</p>
     <ol class="steps" aria-hidden="true">
-      <li><b>1</b>Taip No. IC murid</li>
+      <li><b>1</b>Taip No. IC / Pasport murid</li>
       <li><b>2</b>Tekan Semak Dokumen</li>
       <li><b>3</b>Muat turun PDF PAJSK</li>
     </ol>
@@ -187,16 +191,20 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
       <div>
         <strong id="nfTitle">Rekod tidak dijumpai</strong>
         <ul id="nfList">
-          <li>Semak semula No. IC (12 digit)</li>
-          <li>Pastikan ini No. IC murid, bukan ibu bapa</li>
+          <li>Semak semula No. IC / No. Pasport</li>
+          <li>Pastikan ini nombor murid, bukan ibu bapa</li>
           <li>Dokumen mungkin belum dimuat naik oleh sekolah</li>
         </ul>
       </div>
     </div>
 
     <form id="form" novalidate>
+      <div class="seg" role="group" aria-label="Jenis dokumen pengenalan">
+        <button type="button" class="on" data-mode="ic" aria-pressed="true">MyKad (No. IC)</button>
+        <button type="button" data-mode="pp" aria-pressed="false">Pasport</button>
+      </div>
       <div class="field">
-        <label for="ic">No. Kad Pengenalan Murid</label>
+        <label for="ic" id="icLabel">No. Kad Pengenalan Murid</label>
         <input id="ic" name="ic" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="Contoh: 150312-10-1234" aria-describedby="icHint">
         <span class="hint" id="icHint">Boleh taip dengan atau tanpa sengkang (-)</span>
       </div>
@@ -222,7 +230,7 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
     </div>
     <div class="sep"></div>
     <div class="grid2">
-      <div><div class="k">NO. IC</div><div class="v" id="fIc"></div></div>
+      <div><div class="k" id="fIcK">NO. IC</div><div class="v" id="fIc"></div></div>
       <div><div class="k">KELAS</div><div class="v" id="fKelas"></div></div>
     </div>
     <div class="sep"></div>
@@ -252,7 +260,7 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
   <main class="card center" id="vBlocked" hidden>
     <span class="lock"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
     <h2>Terlalu banyak cubaan</h2>
-    <p>Untuk melindungi dokumen murid, semakan disekat sementara selepas 5 No. IC yang salah.</p>
+    <p>Untuk melindungi dokumen murid, semakan disekat sementara selepas 5 cubaan yang salah.</p>
     <div class="timer"><small>CUBA SEMULA DALAM</small><b id="timer" aria-live="polite">10:00</b></div>
   </main>
 
@@ -319,17 +327,42 @@ function show(view){
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* ---------- format IC ---------- */
+/* ---------- MyKad / Pasport ---------- */
+const PASPORT_RE = /^[A-Z]{1,2}\d{6,9}$/;
+const MODES = {
+  ic: { label: "No. Kad Pengenalan Murid", ph: "Contoh: 150312-10-1234", im: "numeric", max: 14,
+        hint: "Boleh taip dengan atau tanpa sengkang (-)", k: "NO. IC" },
+  pp: { label: "No. Pasport Murid", ph: "Contoh: A12345678", im: "text", max: 12,
+        hint: "Huruf dan nombor seperti dalam pasport, tanpa ruang", k: "NO. PASPORT" }
+};
+let mode = "ic";
+function setMode(m){
+  mode = m; const c = MODES[m];
+  document.querySelectorAll(".seg button").forEach(b => {
+    const on = b.dataset.mode === m; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+  });
+  $("icLabel").textContent = c.label;
+  input.placeholder = c.ph; input.inputMode = c.im; input.maxLength = c.max;
+  input.setAttribute("autocapitalize", m === "pp" ? "characters" : "off");
+  input.value = ""; input.classList.remove("err"); hint.classList.remove("err"); hint.textContent = c.hint;
+}
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { setMode(b.dataset.mode); input.focus(); }));
+
 input.addEventListener("input", () => {
-  const d = input.value.replace(/\D/g, "").slice(0, 12);
-  let out = d;
-  if (d.length > 6) out = d.slice(0,6) + "-" + d.slice(6);
-  if (d.length > 8) out = d.slice(0,6) + "-" + d.slice(6,8) + "-" + d.slice(8);
-  input.value = out;
+  if (mode === "ic"){
+    const d = input.value.replace(/\D/g, "").slice(0, 12);
+    let out = d;
+    if (d.length > 6) out = d.slice(0,6) + "-" + d.slice(6);
+    if (d.length > 8) out = d.slice(0,6) + "-" + d.slice(6,8) + "-" + d.slice(8);
+    input.value = out;
+  } else {
+    input.value = input.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+  }
   input.classList.remove("err"); hint.classList.remove("err");
-  hint.textContent = "Boleh taip dengan atau tanpa sengkang (-)";
+  hint.textContent = MODES[mode].hint;
 });
-const mask = ic => ic.slice(0,4) + "••-••-•" + ic.slice(9);
+const mask = id => /^\d{12}$/.test(id) ? id.slice(0,4) + "••-••-•" + id.slice(9)
+                                       : id.slice(0,2) + "•".repeat(Math.max(1, id.length - 5)) + id.slice(-3);
 
 /* ---------- cubaan ---------- */
 function renderTries(){
@@ -367,10 +400,14 @@ function loading(on){
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
   if (checkBlocked()) return;
-  const ic = input.value.replace(/\D/g, "");
-  if (ic.length !== 12){
+  const ic = mode === "ic" ? input.value.replace(/\D/g, "")
+                           : input.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const valid = mode === "ic" ? ic.length === 12 : PASPORT_RE.test(ic);
+  if (!valid){
     input.classList.add("err"); hint.classList.add("err");
-    hint.textContent = "No. IC mesti 12 digit."; input.focus(); return;
+    hint.textContent = mode === "ic" ? "No. IC mesti 12 digit."
+                                     : "No. pasport tidak sah. Contoh: A12345678 (1–2 huruf, kemudian nombor).";
+    input.focus(); return;
   }
   if (API_URL.indexOf("http") !== 0){
     showError("Portal belum disambung", ["Pautan Apps Script (API_URL) belum diisi dalam index.html."]); return;
@@ -397,7 +434,10 @@ $("form").addEventListener("submit", async (e) => {
 function showError(title, items){
   $("nfTitle").textContent = title || "Rekod tidak dijumpai";
   if (items) $("nfList").innerHTML = items.map(t => `<li>${t}</li>`).join("");
-  else $("nfList").innerHTML = "<li>Semak semula No. IC (12 digit)</li><li>Pastikan ini No. IC murid, bukan ibu bapa</li><li>Dokumen mungkin belum dimuat naik oleh sekolah</li>";
+  else $("nfList").innerHTML = (mode === "ic"
+      ? "<li>Semak semula No. IC (12 digit)</li><li>Pastikan ini No. IC murid, bukan ibu bapa</li><li>Murid antarabangsa? Pilih tab <b>Pasport</b></li>"
+      : "<li>Semak semula No. Pasport (huruf &amp; nombor)</li><li>Pastikan ini pasport murid, bukan ibu bapa</li>")
+    + "<li>Dokumen mungkin belum dimuat naik oleh sekolah</li>";
   $("notFound").hidden = false;
   input.classList.add("err");
   renderTries(); show(vForm);
@@ -407,6 +447,7 @@ function showFound(ic, d){
   const bytes = Uint8Array.from(atob(d.data), c => c.charCodeAt(0));
   if (objectUrl) URL.revokeObjectURL(objectUrl);
   objectUrl = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+  $("fIcK").textContent = /^\d{12}$/.test(ic) ? "NO. IC" : "NO. PASPORT";
   $("fIc").textContent = mask(ic);
   $("fKelas").textContent = d.kelas || "-";
   const kb = d.saiz / 1024;
@@ -420,7 +461,7 @@ function showFound(ic, d){
 function resetForm(){
   input.value = ""; input.classList.remove("err");
   $("notFound").hidden = true;
-  $("heroText").textContent = "Masukkan No. IC anak untuk semak dan muat turun dokumen PAJSK.";
+  $("heroText").textContent = "Masukkan No. IC atau No. Pasport anak untuk semak dan muat turun dokumen PAJSK.";
   renderTries(); show(vForm); input.focus();
 }
 $("btnAgain").addEventListener("click", resetForm);

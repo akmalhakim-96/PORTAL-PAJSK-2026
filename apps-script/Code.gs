@@ -10,8 +10,8 @@
  *     │     └── ...
  *     └── ...
  *
- * Nama fail yang diterima (IC 12 digit, dengan atau tanpa sengkang):
- *   150312101234.pdf · 150312-10-1234.pdf · 150312101234 AHMAD ALI.pdf
+ * Nama fail yang diterima (IC 12 digit, dengan atau tanpa sengkang, atau No. pasport):
+ *   150312101234.pdf · 150312-10-1234.pdf · 150312101234 AHMAD ALI.pdf · B5892633.pdf
  *
  * Supaya pantas: semua PDF disenaraikan sekali (indeks) dan disimpan dalam cache.
  * Fail baharu dikesan sendiri dalam masa ±1 minit, tanpa perlu deploy semula.
@@ -29,8 +29,8 @@ const INDEX_TTL_SEC = 600;     // indeks disimpan dalam cache selama 10 minit
 const REFRESH_AFTER_SEC = 60;  // IC tidak dijumpai → bina semula indeks jika umurnya > 60 saat
 
 function doGet(e) {
-  const ic = String((e && e.parameter && e.parameter.ic) || '').replace(/\D/g, '');
-  if (ic.length !== 12) return json({ ok: false, error: 'format' });
+  const ic = normKey(String((e && e.parameter && e.parameter.ic) || ''));
+  if (!ic) return json({ ok: false, error: 'format' });
 
   const cache = CacheService.getScriptCache();
   const misses = Number(cache.get('misses') || 0);
@@ -115,7 +115,7 @@ function buildIndex() {
     while (it.hasNext()) {
       const f = it.next();
       idx.n++;
-      const ic = icFromName(f.getName());
+      const ic = keyFromName(f.getName());
       if (!ic) { if (idx.tanpaIc.length < 20) idx.tanpaIc.push(kelas + ' / ' + f.getName()); continue; }
       if (seen[ic]) {
         if (seen[ic].getLastUpdated() >= f.getLastUpdated()) continue; // simpan yang terbaru
@@ -140,6 +140,30 @@ function buildIndex() {
 function icFromName(name) {
   const m = String(name).match(/(?:^|\D)(\d{6})-?(\d{2})-?(\d{4})(?!\d)/);
   return m ? m[1] + m[2] + m[3] : null;
+}
+
+/** No. pasport murid antarabangsa: 1–2 huruf + 6–9 digit, contoh A12345678, EK1234567. */
+const PASPORT_RE = /^[A-Z]{1,2}\d{6,9}$/;
+
+/** Kunci carian daripada nama fail: IC dahulu, kemudian No. pasport (contoh: B5892633.pdf, B5892633 JOHN.pdf). */
+function keyFromName(name) {
+  const ic = icFromName(name);
+  if (ic) return ic;
+  const base = String(name).replace(/\.pdf$/i, '');
+  const tokens = base.split(/[\s_.,()-]+/);
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i].toUpperCase();
+    if (PASPORT_RE.test(t)) return t;
+  }
+  return null;
+}
+
+/** Kunci carian daripada input parent: IC 12 digit atau No. pasport. Pulangkan null jika format salah. */
+function normKey(raw) {
+  const s = String(raw).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (/^\d{12}$/.test(s)) return s;
+  if (PASPORT_RE.test(s)) return s;
+  return null;
 }
 
 /** Terima ID sahaja atau link penuh Drive (…/folders/<ID>?usp=sharing). */
@@ -183,10 +207,11 @@ function ujiCarian() {
   const idx = buildIndex();
   cachePutBig(CacheService.getScriptCache(), 'idx', JSON.stringify({ t: idx.t, k: idx.k, m: idx.m }), INDEX_TTL_SEC);
   Logger.log('Indeks siap dalam ' + ((Date.now() - t0) / 1000).toFixed(1) + ' saat');
-  Logger.log('PDF dijumpai: ' + idx.n + ' · ada IC pada nama: ' + Object.keys(idx.m).length);
+  const keys = Object.keys(idx.m), pp = keys.filter(x => !/^\d{12}$/.test(x)).length;
+  Logger.log('PDF dijumpai: ' + idx.n + ' · ada No. IC: ' + (keys.length - pp) + ' · ada No. pasport: ' + pp);
   Object.keys(idx.kiraan).forEach(k => { if (k !== '-' || idx.kiraan[k]) Logger.log('  ' + k + ': ' + idx.kiraan[k] + ' murid'); });
   if (idx.tanpaIc.length) {
-    Logger.log('⚠ PDF tanpa No. IC pada nama (parent TIDAK boleh jumpa fail ini):');
+    Logger.log('⚠ PDF tanpa No. IC / No. pasport pada nama (parent TIDAK boleh jumpa fail ini):');
     idx.tanpaIc.forEach(s => Logger.log('  ' + s));
   }
 
