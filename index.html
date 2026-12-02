@@ -123,6 +123,9 @@ input.err{border:2px solid var(--red);background:#fffafa}
 .vmsg a{color:var(--cyan);font-weight:700}
 body.noscroll{overflow:hidden}
 .alert.blue{background:#eaf1ff;color:#1b2d6b}
+.alert.green{background:#e8f8e0;color:#17401a;border:1.5px solid #9fd88a}
+.alert.green strong.t{display:block;font-size:15px;color:#145c1f;margin-bottom:4px}
+.alert.green svg{color:#1a7a2e}
 .alert.blue svg{color:var(--blue)}
 .help .alert{font-size:12.5px}
 .tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -200,7 +203,7 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
       <div><b>SEKOLAH TINTA</b><span>Eksplorasi Idea, Realisasi Idea</span></div>
     </div>
     <h1>PAJSK 2026</h1>
-    <p id="heroText">Sila download PAJSK murid untuk semakan kali kedua selepas berbincang bersama HRT.</p>
+    <p id="heroText">Dokumen Rasmi PAJSK 2026 kini telah dikeluarkan. Sila muat turun dan simpan untuk rujukan anda.</p>
     <ol class="steps" aria-hidden="true">
       <li><b>1</b>Taip No. IC / Pasport murid</li>
       <li><b>2</b>Tekan Semak Dokumen</li>
@@ -212,6 +215,14 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 
   <!-- ===== SKRIN 1: SEMAK / TIDAK DIJUMPAI ===== -->
   <main class="card" id="vForm">
+    <div class="alert green" role="status">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+      <div>
+        <strong class="t">Dokumen PAJSK 2026 kini RASMI</strong>
+        Dokumen dalam portal ini ialah <strong>Dokumen Rasmi PAJSK 2026</strong> murid Sekolah Tinta. Sila muat turun dan simpan untuk rujukan anda, termasuk untuk sebarang permohonan ke sekolah lain.
+      </div>
+    </div>
+
     <div class="alert red" id="notFound" role="alert" hidden>
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b3202a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
       <div>
@@ -249,7 +260,7 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 
     <div class="alert blue">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <span><strong>Portal sementara.</strong> Portal ini akan ditutup pada <strong>10/12/2026</strong>. Sila muat turun dan simpan fail PAJSK sebelum tarikh tersebut.</span>
+      <span><strong>Portal akan ditutup pada 10/12/2026.</strong> Sila muat turun dokumen PAJSK anak anda sebelum tarikh tersebut.</span>
     </div>
   </main>
 
@@ -282,7 +293,7 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
     </button>
     <div class="alert amber">
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a6200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
-      <span>Simpan salinan dokumen ini <strong>sebelum portal ditutup pada 10/12/2026</strong>. Jika ada kesilapan maklumat, sila ke Kaunter PAJSK bersama <strong>Sir Akmal</strong> pada <strong>Isnin, 30/11/2026</strong> (11 pagi – 1 tgh, 2 – 4 petang) dan bawa sijil serta surat BSKK. Kemas kini tidak boleh dibuat selepas tarikh itu.</span>
+      <span>Ini ialah <strong>Dokumen Rasmi PAJSK 2026</strong>. Sila muat turun dan simpan salinan untuk rujukan anda, termasuk untuk permohonan ke sekolah lain, <strong>sebelum portal ditutup pada 10/12/2026</strong>.</span>
     </div>
     <button class="link" id="btnAgain" type="button">
       Semak murid lain
@@ -297,27 +308,6 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
     <p>Untuk melindungi dokumen murid, semakan disekat sementara selepas 5 cubaan yang salah.</p>
     <div class="timer"><small>CUBA SEMULA DALAM</small><b id="timer" aria-live="polite">10:00</b></div>
   </main>
-
-  <!-- ===== KAD BANTUAN ===== -->
-  <section class="help" id="help" aria-label="Kaunter semakan akhir">
-    <span class="tag">SEMAKAN AKHIR AKAN DIBUKA</span>
-    <div class="person">
-      <div class="photo" id="photo">FOTO</div>
-      <div><strong>Sir Akmal</strong><span>Interim Coordinator Kokurikulum</span></div>
-    </div>
-    <p>Kaunter PAJSK akan dibuka seperti berikut bagi memudahkan ibu bapa menyemak bersama.</p>
-    <div class="slot">
-      <div class="d">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#39d0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
-        Isnin, 30 November 2026
-      </div>
-      <div class="pills"><span>11:00 pagi – 1:00 tgh</span><span>2:00 – 4:00 petang</span></div>
-    </div>
-    <div class="alert amber">
-      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a6200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
-      <span><strong>Sila bawa sijil dan surat BSKK</strong> yang ingin dikemas kini. Kemas kini <strong>tidak boleh dibuat selepas 30/11/2026</strong>.</span>
-    </div>
-  </section>
 
   <!-- ===== TARIKH PENTING ===== -->
   <section class="help timeline" aria-label="Tarikh penting">
@@ -369,7 +359,6 @@ const BLOCK_MINUTES = 10;     // tempoh disekat
 
 /* ---------- gambar (pilihan) ---------- */
 // Muat naik "foto-sir-akmal.jpg" dan "logo.png" ke repo, ia akan muncul automatik.
-loadImg("foto-sir-akmal.jpg", document.getElementById("photo"), "Foto Sir Akmal", true);
 loadImg("logo.png", document.getElementById("logo"), "Logo Sekolah Tinta", false);
 function loadImg(src, box, alt, isPhoto){
   const im = new Image();
@@ -393,7 +382,6 @@ let objectUrl = null, timerId = null;
 
 function show(view){
   [vForm, vFound, vBlocked].forEach(v => v.hidden = v !== view);
-  $("help").hidden = view === vFound;
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -635,7 +623,7 @@ function showFound(ic, d){
 function resetForm(){
   input.value = ""; input.classList.remove("err");
   $("notFound").hidden = true;
-  $("heroText").textContent = "Sila download PAJSK murid untuk semakan kali kedua selepas berbincang bersama HRT.";
+  $("heroText").textContent = "Dokumen Rasmi PAJSK 2026 kini telah dikeluarkan. Sila muat turun dan simpan untuk rujukan anda.";
   renderTries(); show(vForm); input.focus();
 }
 $("btnAgain").addEventListener("click", resetForm);
