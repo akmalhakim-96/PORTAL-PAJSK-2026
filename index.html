@@ -309,6 +309,17 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
     <div class="timer"><small>CUBA SEMULA DALAM</small><b id="timer" aria-live="polite">10:00</b></div>
   </main>
 
+  <!-- ===== PORTAL DITUTUP ===== -->
+  <main class="card center" id="vClosed" hidden>
+    <span class="lock" style="background:#e7eefc;color:#0a3fd0"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+    <h2>Portal PAJSK 2026 telah ditutup</h2>
+    <p>Terima kasih kepada semua ibu bapa dan penjaga atas kerjasama sepanjang proses semakan dan muat turun Dokumen Rasmi PAJSK 2026.</p>
+    <div class="alert blue" style="text-align:left">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
+      <span>Untuk mendapatkan dokumen PAJSK 2026 anak anda, sila berhubung dengan <strong>pihak pengurusan sekolah</strong>.</span>
+    </div>
+  </main>
+
   <!-- ===== TARIKH PENTING ===== -->
   <section class="help timeline" aria-label="Tarikh penting">
     <span class="tag">TARIKH PENTING</span>
@@ -352,6 +363,9 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
    TETAPAN — tampal link Web App Apps Script di bawah
    (berakhir dengan /exec)
    ========================================================= */
+// Tukar kepada false untuk buka semula portal
+const PORTAL_DITUTUP = true;
+
 const API_URL = "https://script.google.com/macros/s/AKfycbxEykCCMoCz0X8OQqTE6ExNRywHiZJbXiDmYwXNdR0o2Sy0FbjidxhfbhWfpQopmk-f/exec";
 
 const MAX_TRIES = 5;          // cubaan salah sebelum disekat
@@ -629,8 +643,15 @@ function resetForm(){
 $("btnAgain").addEventListener("click", resetForm);
 
 /* ---------- mula ---------- */
-renderTries();
-checkBlocked();
+if (PORTAL_DITUTUP){
+  [vForm, vFound, vBlocked].forEach(v => v.hidden = true);
+  $("vClosed").hidden = false;
+  const st = document.querySelector(".steps"); if (st) st.hidden = true;
+  $("heroText").textContent = "Portal ini telah ditutup. Terima kasih atas kerjasama semua ibu bapa dan penjaga.";
+} else {
+  renderTries();
+  checkBlocked();
+}
 </script>
 </body>
 </html>
